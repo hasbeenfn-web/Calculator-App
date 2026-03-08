@@ -1,0 +1,81 @@
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+}
+
+.calculator {
+  background: #2c3e50;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  width: 300px;
+}
+
+#display {
+  width: 100%;              /* stays inside calculator width */
+  margin-bottom: 20px;
+  font-size: 26px;
+  text-align: right;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #ecf0f1;
+  color: #2c3e50;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  box-sizing: border-box;   /* ensures padding doesn’t push it out */
+}
+
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columns */
+  gap: 12px;
+}
+
+button {
+  height: 60px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+/* Number buttons */
+button:not(.operator):not(.equal):not(.clear) {
+  background: #34495e;
+  color: #ecf0f1;
+}
+
+/* Operator buttons */
+.operator {
+  background: #f39c12;
+  color: #fff;
+}
+
+/* Clear button */
+.clear {
+  background: #e74c3c;
+  color: #fff;
+}
+
+/* Equal button */
+.equal {
+  background: #27ae60;
+  color: #fff;
+  grid-column: span 2; /* wider button */
+}
+
+button:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: scale(0.95);
+}
